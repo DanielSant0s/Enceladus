@@ -216,7 +216,10 @@ void load_elf(const char *elf_path, int reboot_iop, char** Cargs, int Cargc)
 	}		
 	
 	SifExitRpc();
-	
+
+    FlushCache(0);
+    FlushCache(2);
+    
 	// Execute Elf Loader
 	ExecPS2((void *)boot_header->entry, 0, final_argc, final_argv);	
 	
